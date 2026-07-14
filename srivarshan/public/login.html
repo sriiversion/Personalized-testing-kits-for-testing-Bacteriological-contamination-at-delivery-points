@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioShield - Bacteriological Contamination Kits</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="auth-card animate-fade-in">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; color: var(--accent-color);">
+                        <!-- Petri dish with active bacterial circles -->
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="8" cy="10" r="1.5" fill="var(--success-color)" stroke="none"/>
+                        <circle cx="15" cy="9" r="1" fill="var(--warning-color)" stroke="none"/>
+                        <circle cx="11" cy="15" r="2" fill="var(--danger-color)" stroke="none"/>
+                        <circle cx="16" cy="14" r="1.2" fill="var(--success-color)" stroke="none"/>
+                    </svg>
+                    <span>BioShield</span>
+                </div>
+                <div class="auth-subtitle">Bacteriological Contamination Tracking Hub</div>
+            </div>
+
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</div>
+                <div class="auth-tab" id="tab-register" onclick="switchTab('register')">Register</div>
+            </div>
+
+            <!-- SIGN IN FORM -->
+            <form id="form-login" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="login-username">Username</label>
+                    <input type="text" id="login-username" class="form-input" placeholder="Enter username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn" id="btn-login-submit">Sign In</button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="form-register" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label class="form-label" for="register-name">Full Name</label>
+                    <input type="text" id="register-name" class="form-input" placeholder="e.g. John Tester" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="register-username">Username</label>
+                    <input type="text" id="register-username" class="form-input" placeholder="Choose username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="register-password">Password</label>
+                    <input type="password" id="register-password" class="form-input" placeholder="••••••••" required autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">System Role</label>
+                    <div class="role-selector">
+                        <div class="role-option selected" id="role-tester" onclick="selectRole('FIELD_TESTER')">
+                            <input type="radio" name="role" id="radio-tester" value="FIELD_TESTER" checked>
+                            <div class="role-option-title">Field Tester</div>
+                            <div class="role-option-desc">Logs contamination checks</div>
+                        </div>
+                        <div class="role-option" id="role-admin" onclick="selectRole('ADMIN')">
+                            <input type="radio" name="role" id="radio-admin" value="ADMIN">
+                            <div class="role-option-title">Administrator</div>
+                            <div class="role-option-desc">Manages testing kits</div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn" id="btn-register-submit">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                Secured Database Endpoint &bull; v1.0.0
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "users": [
+    {"id":"u_admin","username":"admin","hashedPassword":"240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9","name":"System Administrator","role":"ADMIN"},
+    {"id":"u_tester","username":"tester","hashedPassword":"854ddc006369eb7bac38bb6690e7f9b05d0d68659be1f96564df407d653e0df2","name":"John Tester","role":"FIELD_TESTER"},
+    {"id":"id_temp","username":"temp_tester_1784048348099","hashedPassword":"23d47445adfb8991789b459b6ba1b974d727d310aa9d80b7c2875b9430c0ba25","name":"Temp Tester","role":"FIELD_TESTER"},
+    {"id":"u_61394ae2","username":"srii1234","hashedPassword":"ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f","name":"srivarshan","role":"FIELD_TESTER"}
+  ],
+  "kits": [
+  ],
+  "logs": [
+  ]
+}

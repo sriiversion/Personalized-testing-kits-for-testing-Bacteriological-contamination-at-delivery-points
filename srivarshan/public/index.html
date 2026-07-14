@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioShield - Dashboard</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-color);">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="8" cy="10" r="1.5" fill="var(--success-color)" stroke="none"/>
+                    <circle cx="15" cy="9" r="1" fill="var(--warning-color)" stroke="none"/>
+                    <circle cx="11" cy="15" r="2" fill="var(--danger-color)" stroke="none"/>
+                </svg>
+                <span class="brand-text">BioShield Hub</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" id="menu-overview" onclick="showSection('overview')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    Overview
+                </li>
+                <li class="menu-item" id="menu-kits" onclick="showSection('kits')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    Testing Kits
+                </li>
+                <li class="menu-item" id="menu-logs" onclick="showSection('logs')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Contamination Logs
+                </li>
+                <li class="menu-item" id="menu-analytics" onclick="showSection('analytics')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    Safety Analytics
+                </li>
+            </ul>
+
+            <div class="sidebar-profile">
+                <div class="profile-info">
+                    <span class="profile-name" id="user-display-name">Loading...</span>
+                    <span class="profile-role" id="user-display-role">Tester</span>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()" title="Log out">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WINDOW -->
+        <main class="main-content">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="page-title-wrapper">
+                    <h2 class="page-title" id="page-title-text">Overview Dashboard</h2>
+                    <span class="page-subtitle" id="page-subtitle-text">Real-time bacteriological monitoring system</span>
+                </div>
+                <div class="badge badge-info" id="status-online-badge">Online Mode</div>
+            </header>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-body">
+                
+                <!-- SECTION: OVERVIEW -->
+                <section id="section-overview" class="dashboard-section active">
+                    <!-- KPI Cards Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card accent">
+                            <div class="metric-header">
+                                <span class="metric-title">Total Testing Kits</span>
+                                <span class="metric-icon">🧪</span>
+                            </div>
+                            <div class="metric-value" id="stat-total-kits">0</div>
+                            <span class="metric-desc">Registered across the system</span>
+                        </div>
+                        <div class="metric-card warning">
+                            <div class="metric-header">
+                                <span class="metric-title">Active Dispatches</span>
+                                <span class="metric-icon">🚚</span>
+                            </div>
+                            <div class="metric-value" id="stat-dispatched-kits">0</div>
+                            <span class="metric-desc">Kits issued to delivery points</span>
+                        </div>
+                        <div class="metric-card danger">
+                            <div class="metric-header">
+                                <span class="metric-title">Contaminated Points</span>
+                                <span class="metric-icon">⚠️</span>
+                            </div>
+                            <div class="metric-value" id="stat-contaminated-points">0</div>
+                            <span class="metric-desc">Positive pathogen detections</span>
+                        </div>
+                        <div class="metric-card success">
+                            <div class="metric-header">
+                                <span class="metric-title">Safe Delivery Points</span>
+                                <span class="metric-icon">🛡️</span>
+                            </div>
+                            <div class="metric-value" id="stat-safe-points">0</div>
+                            <span class="metric-desc">Clear contamination safety status</span>
+                        </div>
+                    </div>
+
+                    <!-- Split Panels Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Left Panel: Monitored Delivery Points Map/List -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">🛡️ Delivery Points Contamination Monitor</h3>
+                                <div class="badge badge-info">Active Logs</div>
+                            </div>
+                            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
+                                Below is the safety mapping of all registered delivery points monitored by personalized biological testing kits.
+                            </p>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="table-overview-points">
+                                    <thead>
+                                        <tr>
+                                            <th>Delivery Point</th>
+                                            <th>Location Type</th>
+                                            <th>Used Kit</th>
+                                            <th>Log Date</th>
+                                            <th>Safety Level</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-overview-points">
+                                        <!-- Dynamic entry injection -->
+                                        <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No points monitored yet. Log a test to update.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Recent activity stream -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">🔔 Recent Activity</h3>
+                            </div>
+                            <div class="activity-list" id="list-recent-activity">
+                                <div style="text-align: center; color: var(--text-muted); font-size: 0.88rem; padding: 20px 0;">No logged actions recorded yet.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: KITS -->
+                <section id="section-kits" class="dashboard-section">
+                    <div class="dashboard-grid">
+                        <!-- Left View: Kit registry table -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">📦 Testing Kit Registry</h3>
+                                <div class="filters-bar">
+                                    <select class="form-select filter-item" id="filter-kit-status" onchange="filterKits()" style="width: auto; padding: 8px 12px;">
+                                        <option value="">All Statuses</option>
+                                        <option value="AVAILABLE">Available</option>
+                                        <option value="DISPATCHED">Dispatched</option>
+                                        <option value="USED">Used</option>
+                                        <option value="EXPIRED">Expired</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Serial Number</th>
+                                            <th>Kit Type</th>
+                                            <th>Pathogens Target</th>
+                                            <th>Assigned Delivery Point</th>
+                                            <th>Issued Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-kits-table">
+                                        <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Loading kit records...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Right View: Admin Tools (Create / Dispatch Kit) -->
+                        <div class="panel" id="panel-kit-actions">
+                            <div class="panel-header">
+                                <h3 class="panel-title">🛠️ Kit Administration</h3>
+                            </div>
+                            
+                            <!-- Action: Create Kit -->
+                            <div class="admin-only" id="admin-create-kit-block" style="margin-bottom: 30px;">
+                                <h4 style="margin-bottom: 12px; font-size: 1rem; color: var(--accent-color);">Create Personalized Kit</h4>
+                                <form id="form-create-kit" onsubmit="handleCreateKit(event)">
+                                    <div class="form-group">
+                                        <label class="form-label" for="kit-type-select">Kit Assay Category</label>
+                                        <select class="form-select" id="kit-type-select" required>
+                                            <option value="H2S Gel Presence/Absence Kit">H2S Gel Presence/Absence Kit</option>
+                                            <option value="Colilert MUG Quantitray Kit">Colilert MUG Quantitray Kit</option>
+                                            <option value="Compact Dry EC Plate Kit">Compact Dry EC Plate Kit</option>
+                                            <option value="PathoScreen Pathogen Assay Kit">PathoScreen Pathogen Assay Kit</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="pathogen-targets">Pathogen Testing Targets</label>
+                                        <input type="text" id="pathogen-targets" class="form-input" placeholder="e.g. E. coli, Coliforms, Salmonella" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary" style="width: 100%;">Generate Serial & Save</button>
+                                </form>
+                            </div>
+
+                            <!-- Action: Dispatch / Assign Kit -->
+                            <div class="admin-only" id="admin-dispatch-kit-block">
+                                <h4 style="margin-bottom: 12px; font-size: 1rem; color: var(--accent-color);">Dispatch Kit to Delivery Point</h4>
+                                <form id="form-assign-kit" onsubmit="handleAssignKit(event)">
+                                    <div class="form-group">
+                                        <label class="form-label" for="assign-kit-select">Select Available Kit</label>
+                                        <select class="form-select" id="assign-kit-select" required>
+                                            <option value="">No Available Kits</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="assign-delivery-point">Target Delivery Point Name</label>
+                                        <input type="text" id="assign-delivery-point" class="form-input" placeholder="e.g. Tap Water - Cafeteria" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-secondary" style="width: 100%; border-color: var(--accent-color); color: var(--accent-color);">Dispatch Testing Kit</button>
+                                </form>
+                            </div>
+
+                            <!-- Alternate view if user is Field Tester -->
+                            <div class="tester-only" id="tester-kit-info-block" style="display: none;">
+                                <div class="guide-card">
+                                    <div class="guide-card-title">🔬 Field Operation Guide</div>
+                                    <p style="margin-bottom: 8px;">As a Field Tester, you can select any dispatched testing kit assigned to a delivery point and record its bacteriological results in the <strong>Contamination Logs</strong> tab.</p>
+                                    <p>Select your assigned kit serial number when submitting the log file.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: LOGS -->
+                <section id="section-logs" class="dashboard-section">
+                    <div class="dashboard-grid">
+                        <!-- Left View: Log History Table -->
+                        <div class="panel" style="grid-column: span 1;">
+                            <div class="panel-header">
+                                <h3 class="panel-title">📋 Contamination Log History</h3>
+                                <div class="filters-bar">
+                                    <input type="text" class="form-input filter-item" id="search-log-point" placeholder="Search Delivery Point..." oninput="filterLogs()" style="max-width: 200px; padding: 8px 12px;">
+                                    <select class="form-select filter-item" id="filter-log-status" onchange="filterLogs()" style="width: auto; padding: 8px 12px;">
+                                        <option value="">All Safety Levels</option>
+                                        <option value="SAFE">Safe</option>
+                                        <option value="BORDERLINE">Borderline</option>
+                                        <option value="CONTAMINATED">Contaminated</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Log ID</th>
+                                            <th>Delivery Point</th>
+                                            <th>Source Type</th>
+                                            <th>Tester</th>
+                                            <th>Test Date</th>
+                                            <th>Incubation (h)</th>
+                                            <th>Pathogen Detection</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body-logs-table">
+                                        <tr><td colspan="8" style="text-align: center; color: var(--text-muted);">Loading log files...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Right View: Log a Result Form (Tester Only) -->
+                        <div class="panel" id="panel-log-form-container">
+                            <div class="panel-header">
+                                <h3 class="panel-title">🔬 Log Bacteriological Test</h3>
+                            </div>
+                            
+                            <form id="form-log-test" onsubmit="handleLogTest(event)">
+                                <div class="form-group">
+                                    <label class="form-label" for="log-kit-select">Assigned Kit Serial</label>
+                                    <select class="form-select" id="log-kit-select" onchange="onLogKitSelect()" required>
+                                        <option value="">Select Kit</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="log-point-name">Delivery Point Name</label>
+                                    <input type="text" id="log-point-name" class="form-input" placeholder="Auto-filled from kit" readonly required>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label" for="log-point-type">Source Category</label>
+                                        <select class="form-select" id="log-point-type" required>
+                                            <option value="Tap Water">Tap Water</option>
+                                            <option value="Borewell/Well">Borewell/Well</option>
+                                            <option value="Public Standpost">Public Standpost</option>
+                                            <option value="Storage Tank">Storage Tank</option>
+                                            <option value="Commercial Filter">Commercial Filter</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="log-incubation">Incubation Period (Hours)</label>
+                                        <input type="number" id="log-incubation" class="form-input" value="24" min="1" max="72" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Visual & Color Observations</label>
+                                    <textarea id="log-remarks" class="form-input" rows="2" placeholder="e.g. Color change from blue to yellow, presence of gas bubbles" required></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Contamination Assessment</label>
+                                    <div class="checkbox-grid">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" id="check-pathogen-detected" onchange="updateSafetyAssessment()">
+                                            <span class="checkbox-label">Pathogen Detections Positive</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="log-safety-status">Calculated Safety Class</label>
+                                    <select class="form-select" id="log-safety-status" onchange="updateSafetyAssessment()" required>
+                                        <option value="SAFE">Safe (No pathogens, clear observation)</option>
+                                        <option value="BORDERLINE">Borderline (Turbid sample, no verified pathogens)</option>
+                                        <option value="CONTAMINATED">Contaminated (Positive pathogens / visual indicator)</option>
+                                    </select>
+                                    <div class="status-meter-bar">
+                                        <div class="status-meter-fill safe" id="safety-meter-indicator"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="log-recommendations">Personalized Mitigation Advice</label>
+                                    <textarea id="log-recommendations" class="form-input" rows="2" placeholder="Auto-generated recommendations..." readonly></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Contamination Log</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: ANALYTICS -->
+                <section id="section-analytics" class="dashboard-section">
+                    <div class="dashboard-grid">
+                        <!-- Left View: Pathogen breakdown charts -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">📊 Pathogen Detection Breakdown</h3>
+                            </div>
+                            <div style="padding: 20px; display: flex; flex-direction: column; gap: 20px;">
+                                <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                                    Distribution of pathogens detected across tested water delivery points.
+                                </p>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 15px;">
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+                                            <span>Escherichia coli (E. coli) / Coliforms</span>
+                                            <span id="stat-percent-ec">0%</span>
+                                        </div>
+                                        <div style="height: 8px; width: 100%; background: var(--bg-primary); border-radius: 4px; overflow: hidden;">
+                                            <div style="height: 100%; width: 0%; background: var(--danger-color); transition: width 0.5s ease;" id="progress-ec"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+                                            <span>Salmonella / Vibrio species</span>
+                                            <span id="stat-percent-salmonella">0%</span>
+                                        </div>
+                                        <div style="height: 8px; width: 100%; background: var(--bg-primary); border-radius: 4px; overflow: hidden;">
+                                            <div style="height: 100%; width: 0%; background: var(--warning-color); transition: width 0.5s ease;" id="progress-salmonella"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right View: Category metrics -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3 class="panel-title">💧 Source Safety Index</h3>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 16px;" id="list-source-safety-index">
+                                <!-- Dynamic breakdown inject -->
+                                <div style="text-align: center; color: var(--text-muted); font-size: 0.88rem; padding: 20px 0;">No analytical reports available.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
